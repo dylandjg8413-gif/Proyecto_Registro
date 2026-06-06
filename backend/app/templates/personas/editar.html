@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar Persona - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="mb-4 mt-4">
+    <h1><i class="bi bi-pencil-square"></i> Editar Persona</h1>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('personas.editar_persona', persona_id=persona.id) }}" novalidate>
+                    <h5 class="card-title mb-4">{{ persona.nombre_completo() }}</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" name="nombre" value="{{ persona.nombre }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="apellido" class="form-label">Apellido</label>
+                            <input type="text" class="form-control" id="apellido" name="apellido" value="{{ persona.apellido }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ persona.email or '' }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="telefono" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono" value="{{ persona.telefono or '' }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="direccion" class="form-label">Dirección</label>
+                        <input type="text" class="form-control" id="direccion" name="direccion" value="{{ persona.direccion or '' }}">
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="ciudad" class="form-label">Ciudad</label>
+                            <input type="text" class="form-control" id="ciudad" name="ciudad" value="{{ persona.ciudad or '' }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="departamento" class="form-label">Departamento</label>
+                            <input type="text" class="form-control" id="departamento" name="departamento" value="{{ persona.departamento or '' }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="genero" class="form-label">Género</label>
+                            <select class="form-select" id="genero" name="genero">
+                                <option value="">Seleccionar...</option>
+                                <option value="Masculino" {% if persona.genero == 'Masculino' %}selected{% endif %}>Masculino</option>
+                                <option value="Femenino" {% if persona.genero == 'Femenino' %}selected{% endif %}>Femenino</option>
+                                <option value="Otro" {% if persona.genero == 'Otro' %}selected{% endif %}>Otro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="observaciones" class="form-label">Observaciones</label>
+                        <textarea class="form-control" id="observaciones" name="observaciones" rows="4">{{ persona.observaciones or '' }}</textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg"></i> Guardar Cambios
+                        </button>
+                        <a href="{{ url_for('personas.ver_persona', persona_id=persona.id) }}" class="btn btn-secondary">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

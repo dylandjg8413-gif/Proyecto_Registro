@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block titulo %}Galería de Fotografías - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4 mt-4">
+    <h1><i class="bi bi-image"></i> Galería de Fotografías</h1>
+    <div>
+        <a href="{{ url_for('galeria.galeria', filtro='todas') }}" class="btn btn-outline-primary btn-sm me-2">
+            Todas
+        </a>
+        <a href="{{ url_for('galeria.galeria', filtro='personas') }}" class="btn btn-outline-info btn-sm me-2">
+            Personas
+        </a>
+        <a href="{{ url_for('galeria.galeria', filtro='negocios') }}" class="btn btn-outline-success btn-sm">
+            Negocios
+        </a>
+    </div>
+</div>
+
+{% if fotografias.items %}
+<div class="row g-3">
+    {% for foto in fotografias.items %}
+    <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card h-100">
+            <div class="position-relative overflow-hidden" style="height: 200px; background: #f0f0f0;">
+                <img src="{{ url_for('static', filename='uploads/' + foto.nombre_archivo) }}" 
+                     class="card-img-top" alt="Fotografía" style="object-fit: cover; width: 100%; height: 100%;">
+                <div class="position-absolute top-0 end-0 p-2">
+                    <span class="badge bg-primary">{{ foto.tipo_fotografia }}</span>
+                </div>
+            </div>
+            <div class="card-body small">
+                <p class="card-text">{{ foto.descripcion or 'Sin descripción' }}</p>
+                {% if foto.persona %}
+                <p class="mb-1">
+                    <small><strong>Persona:</strong> <a href="{{ url_for('personas.ver_persona', persona_id=foto.persona_id) }}">
+                        {{ foto.persona.nombre_completo() }}
+                    </a></small>
+                </p>
+                {% endif %}
+                {% if foto.negocio %}
+                <p class="mb-1">
+                    <small><strong>Negocio:</strong> <a href="{{ url_for('negocios.ver_negocio', negocio_id=foto.negocio_id) }}">
+                        {{ foto.negocio.nombre }}
+                    </a></small>
+                </p>
+                {% endif %}
+                <small class="text-muted">{{ foto.fecha_carga.strftime('%d/%m/%Y') }}</small>
+            </div>
+            <div class="card-footer bg-white">
+                <form method="POST" action="{{ url_for('galeria.eliminar_foto', foto_id=foto.id) }}" style="display: inline;">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro?')">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Paginación -->
+{% if fotografias.pages > 1 %}
+<nav aria-label="Paginación" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if fotografias.has_prev %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('galeria.galeria', filtro=filtro, page=fotografias.prev_num) }}">Anterior</a>
+        </li>
+        {% endif %}
+
+        {% for page_num in fotografias.iter_pages() %}
+            {% if page_num %}
+                {% if page_num == fotografias.page %}
+                <li class="page-item active">
+                    <span class="page-link">{{ page_num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('galeria.galeria', filtro=filtro, page=page_num) }}">{{ page_num }}</a>
+                </li>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+
+        {% if fotografias.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('galeria.galeria', filtro=filtro, page=fotografias.next_num) }}">Siguiente</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% else %}
+<div class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle"></i> No hay fotografías registradas aún.
+</div>
+{% endif %}
+{% endblock %}

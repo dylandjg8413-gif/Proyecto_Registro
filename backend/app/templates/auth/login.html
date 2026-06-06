@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio de Sesión - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="container-fluid d-flex align-items-center justify-content-center min-vh-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="card shadow-lg" style="width: 100%; max-width: 400px;">
+        <div class="card-body p-5">
+            <h2 class="card-title text-center mb-4">
+                <i class="bi bi-person-badge"></i> SisReg
+            </h2>
+            <p class="text-center text-muted mb-4">Sistema de Registro y Gestión</p>
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% if mensajes %}
+                    {% for categoria, mensaje in mensajes %}
+                        <div class="alert alert-{{ 'danger' if categoria == 'danger' else 'success' }} alert-dismissible fade show" role="alert">
+                            {{ mensaje }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+                <div class="mb-3">
+                    <label for="nombre_usuario" class="form-label">Nombre de Usuario</label>
+                    <input type="text" class="form-control" id="nombre_usuario" name="nombre_usuario" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="recuerdame" name="recuerdame">
+                    <label class="form-check-label" for="recuerdame">Recuérdame</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">Iniciar Sesión</button>
+            </form>
+
+            <hr>
+
+            <p class="text-center mb-0">
+                ¿No tienes cuenta? <a href="{{ url_for('auth.registro') }}" class="text-decoration-none">Registrarse aquí</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

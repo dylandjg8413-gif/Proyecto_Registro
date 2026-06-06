@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block titulo %}Gestionar Usuarios - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="mb-4 mt-4">
+    <h1><i class="bi bi-people"></i> Gestionar Usuarios</h1>
+</div>
+
+{% if usuarios.items %}
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Usuario</th>
+                <th>Email</th>
+                <th>Nombre Completo</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Última Sesión</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for usuario in usuarios.items %}
+            <tr>
+                <td>{{ usuario.nombre_usuario }}</td>
+                <td>{{ usuario.email }}</td>
+                <td>{{ usuario.nombre_completo }}</td>
+                <td>
+                    {% if usuario.es_administrador %}
+                    <span class="badge bg-danger">Administrador</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Usuario</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if usuario.activo %}
+                    <span class="badge bg-success">Activo</span>
+                    {% else %}
+                    <span class="badge bg-danger">Inactivo</span>
+                    {% endif %}
+                </td>
+                <td>{{ usuario.fecha_ultima_sesion.strftime('%d/%m/%Y %H:%M') if usuario.fecha_ultima_sesion else 'Nunca' }}</td>
+                <td>
+                    {% if usuario.id != current_user.id %}
+                    <form method="POST" action="{{ url_for('admin.editar_rol_usuario', usuario_id=usuario.id) }}" style="display: inline;">
+                        <button type="submit" class="btn btn-sm btn-outline-primary" title="Cambiar rol">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </button>
+                    </form>
+                    <form method="POST" action="{{ url_for('admin.toggle_usuario_activo', usuario_id=usuario.id) }}" style="display: inline;">
+                        <button type="submit" class="btn btn-sm btn-outline-warning" title="{% if usuario.activo %}Desactivar{% else %}Activar{% endif %}">
+                            <i class="bi bi-toggle-{% if usuario.activo %}on{% else %}off{% endif %}"></i>
+                        </button>
+                    </form>
+                    {% else %}
+                    <small class="text-muted">Tu cuenta</small>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Paginación -->
+{% if usuarios.pages > 1 %}
+<nav aria-label="Paginación">
+    <ul class="pagination justify-content-center">
+        {% if usuarios.has_prev %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('admin.listar_usuarios', page=usuarios.prev_num) }}">Anterior</a>
+        </li>
+        {% endif %}
+
+        {% for page_num in usuarios.iter_pages() %}
+            {% if page_num %}
+                {% if page_num == usuarios.page %}
+                <li class="page-item active">
+                    <span class="page-link">{{ page_num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.listar_usuarios', page=page_num) }}">{{ page_num }}</a>
+                </li>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+
+        {% if usuarios.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('admin.listar_usuarios', page=usuarios.next_num) }}">Siguiente</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% else %}
+<div class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle"></i> No hay usuarios registrados aún.
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mis Personas - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4 mt-4">
+    <h1><i class="bi bi-people"></i> Registro de Personas</h1>
+    <div>
+        <a href="{{ url_for('personas.buscar_personas') }}" class="btn btn-outline-primary me-2">
+            <i class="bi bi-search"></i> Buscar
+        </a>
+        <a href="{{ url_for('personas.registrar_persona') }}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Registrar Nueva Persona
+        </a>
+    </div>
+</div>
+
+{% if personas.items %}
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre Completo</th>
+                <th>Identificación</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Ciudad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for persona in personas.items %}
+            <tr>
+                <td>{{ persona.nombre_completo() }}</td>
+                <td>{{ persona.numero_identificacion }}</td>
+                <td>{{ persona.email or '-' }}</td>
+                <td>{{ persona.telefono or '-' }}</td>
+                <td>{{ persona.ciudad or '-' }}</td>
+                <td>
+                    <a href="{{ url_for('personas.ver_persona', persona_id=persona.id) }}" class="btn btn-sm btn-info">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                    <a href="{{ url_for('personas.editar_persona', persona_id=persona.id) }}" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <form method="POST" action="{{ url_for('personas.eliminar_persona', persona_id=persona.id) }}" style="display: inline;">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro?')">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Paginación -->
+{% if personas.pages > 1 %}
+<nav aria-label="Paginación">
+    <ul class="pagination justify-content-center">
+        {% if personas.has_prev %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('personas.listar_personas', page=personas.prev_num) }}">Anterior</a>
+        </li>
+        {% endif %}
+
+        {% for page_num in personas.iter_pages() %}
+            {% if page_num %}
+                {% if page_num == personas.page %}
+                <li class="page-item active">
+                    <span class="page-link">{{ page_num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('personas.listar_personas', page=page_num) }}">{{ page_num }}</a>
+                </li>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+
+        {% if personas.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('personas.listar_personas', page=personas.next_num) }}">Siguiente</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% else %}
+<div class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle"></i> No hay personas registradas aún. 
+    <a href="{{ url_for('personas.registrar_persona') }}">Registra la primera aquí</a>.
+</div>
+{% endif %}
+{% endblock %}

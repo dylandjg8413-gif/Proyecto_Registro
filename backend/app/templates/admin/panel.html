@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block titulo %}Panel Administrativo - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="mb-4 mt-4">
+    <h1><i class="bi bi-speedometer2"></i> Panel Administrativo</h1>
+</div>
+
+<!-- Estadísticas rápidas -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h6 class="card-title">Usuarios Totales</h6>
+                <h2 class="card-text">{{ total_usuarios }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h6 class="card-title">Personas</h6>
+                <h2 class="card-text">{{ total_personas }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h6 class="card-title">Negocios</h6>
+                <h2 class="card-text">{{ total_negocios }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h6 class="card-title">Fotografías</h6>
+                <h2 class="card-text">{{ total_fotografias }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Menú de administración -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-people"></i> Gestionar Usuarios</h5>
+                <p class="card-text">Crear, editar y eliminar usuarios, asignar roles.</p>
+                <a href="{{ url_for('admin.listar_usuarios') }}" class="btn btn-primary btn-sm">Ir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-bar-chart"></i> Estadísticas</h5>
+                <p class="card-text">Ver estadísticas y análisis del sistema.</p>
+                <a href="{{ url_for('admin.estadisticas') }}" class="btn btn-primary btn-sm">Ir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-file-earmark-text"></i> Reportes</h5>
+                <p class="card-text">Generar reportes del sistema.</p>
+                <a href="{{ url_for('admin.reportes') }}" class="btn btn-primary btn-sm">Ir</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Usuarios recientes -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Usuarios Recientes</h5>
+            </div>
+            <div class="card-body">
+                {% if usuarios_recientes %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Fecha de Creación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for usuario in usuarios_recientes %}
+                            <tr>
+                                <td>{{ usuario.nombre_usuario }}</td>
+                                <td>{{ usuario.email }}</td>
+                                <td>
+                                    {% if usuario.es_administrador %}
+                                    <span class="badge bg-danger">Administrador</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">Usuario</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ usuario.fecha_creacion.strftime('%d/%m/%Y %H:%M') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">No hay usuarios registrados aún.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

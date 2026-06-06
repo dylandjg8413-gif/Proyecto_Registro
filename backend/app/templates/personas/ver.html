@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block titulo %}Ver Persona - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4 mt-4">
+    <h1><i class="bi bi-person-vcard"></i> {{ persona.nombre_completo() }}</h1>
+    <div>
+        <a href="{{ url_for('personas.editar_persona', persona_id=persona.id) }}" class="btn btn-warning me-2">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a href="{{ url_for('personas.listar_personas') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-person"></i> Información Personal</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Identificación</h6>
+                        <p>{{ persona.tipo_identificacion }}: {{ persona.numero_identificacion }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Email</h6>
+                        <p>{{ persona.email or '-' }}</p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Teléfono</h6>
+                        <p>{{ persona.telefono or '-' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Fecha de Nacimiento</h6>
+                        <p>{{ persona.fecha_nacimiento or '-' }}</p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Género</h6>
+                        <p>{{ persona.genero or '-' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Ciudad</h6>
+                        <p>{{ persona.ciudad or '-' }}</p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Departamento</h6>
+                        <p>{{ persona.departamento or '-' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">País</h6>
+                        <p>{{ persona.pais or '-' }}</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <h6 class="text-muted">Dirección</h6>
+                    <p>{{ persona.direccion or '-' }}</p>
+                </div>
+                {% if persona.observaciones %}
+                <div class="mb-3">
+                    <h6 class="text-muted">Observaciones</h6>
+                    <p>{{ persona.observaciones }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-image"></i> Fotografías</h5>
+            </div>
+            <div class="card-body">
+                {% if fotografias %}
+                <div class="row g-3">
+                    {% for foto in fotografias %}
+                    <div class="col-md-4">
+                        <div class="card">
+                            <img src="{{ url_for('static', filename='uploads/' + foto.nombre_archivo) }}" class="card-img-top" alt="Fotografía">
+                            <div class="card-body">
+                                <p class="card-text small">{{ foto.descripcion or 'Sin descripción' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">No hay fotografías registradas.</p>
+                {% endif %}
+
+                <hr>
+
+                <form method="POST" action="{{ url_for('galeria.subir_foto_persona', persona_id=persona.id) }}" enctype="multipart/form-data">
+                    <h6>Subir Nueva Fotografía</h6>
+                    <div class="mb-3">
+                        <input type="file" class="form-control" name="archivo" accept="image/*" required>
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" name="descripcion" placeholder="Descripción de la fotografía" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-upload"></i> Subir Fotografía
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-shop"></i> Negocios Asociados</h5>
+            </div>
+            <div class="card-body">
+                {% if persona.negocios %}
+                <ul class="list-group">
+                    {% for negocio in persona.negocios %}
+                    {% if negocio.activo %}
+                    <li class="list-group-item">
+                        <a href="{{ url_for('negocios.ver_negocio', negocio_id=negocio.id) }}">
+                            {{ negocio.nombre }}
+                        </a>
+                        <small class="d-block text-muted">{{ negocio.tipo_actividad }}</small>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+                <a href="{{ url_for('negocios.registrar_negocio') }}" class="btn btn-primary btn-sm mt-3 w-100">
+                    <i class="bi bi-plus"></i> Registrar Negocio
+                </a>
+                {% else %}
+                <p class="text-muted">No hay negocios asociados.</p>
+                <a href="{{ url_for('negocios.registrar_negocio') }}" class="btn btn-primary btn-sm w-100">
+                    <i class="bi bi-plus"></i> Registrar Negocio
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Información del Registro</h5>
+            </div>
+            <div class="card-body small">
+                <p class="mb-1"><strong>Registrada:</strong> {{ persona.fecha_registro.strftime('%d/%m/%Y %H:%M') }}</p>
+                <p class="mb-0"><strong>Última actualización:</strong> {{ persona.fecha_actualizacion.strftime('%d/%m/%Y %H:%M') }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

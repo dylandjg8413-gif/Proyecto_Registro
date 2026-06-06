@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block titulo %}Estadísticas - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="mb-4 mt-4">
+    <h1><i class="bi bi-bar-chart"></i> Estadísticas del Sistema</h1>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Usuarios</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total de Usuarios:</strong> {{ total_usuarios }}</p>
+                <p><strong>Usuarios Activos:</strong> {{ usuarios_activos }}</p>
+                <p><strong>Administradores:</strong> {{ usuarios_administradores }}</p>
+                <p><strong>Usuarios Regulares:</strong> {{ total_usuarios - usuarios_administradores }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Personas</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total de Personas:</strong> {{ total_personas }}</p>
+                <p><strong>Personas Activas:</strong> {{ personas_activas }}</p>
+                <p><strong>Personas Inactivas:</strong> {{ total_personas - personas_activas }}</p>
+                <p><strong>Promedio por Usuario:</strong> {{ (total_personas / total_usuarios) | round(2) }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Negocios</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total de Negocios:</strong> {{ total_negocios }}</p>
+                <p><strong>Negocios Activos:</strong> {{ negocios_activos }}</p>
+                <p><strong>Negocios Inactivos:</strong> {{ total_negocios - negocios_activos }}</p>
+                <p><strong>Promedio por Persona:</strong> {{ (total_negocios / total_personas) | round(2) if total_personas > 0 else 0 }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Fotografías</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total de Fotografías:</strong> {{ total_fotografias }}</p>
+                <p><strong>Fotografías de Personas:</strong> {{ fotografias_personas }}</p>
+                <p><strong>Fotografías de Negocios:</strong> {{ fotografias_negocios }}</p>
+                <p><strong>Promedio por Registro:</strong> {{ (total_fotografias / (total_personas + total_negocios)) | round(2) if (total_personas + total_negocios) > 0 else 0 }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Resumen General</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-0">
+                    El sistema contiene <strong>{{ total_usuarios }}</strong> usuarios registrados, 
+                    <strong>{{ total_personas }}</strong> personas, <strong>{{ total_negocios }}</strong> negocios 
+                    y <strong>{{ total_fotografias }}</strong> fotografías documentadas.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

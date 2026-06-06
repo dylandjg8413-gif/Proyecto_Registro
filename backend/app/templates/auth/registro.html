@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block titulo %}Registro de Usuario - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="container-fluid d-flex align-items-center justify-content-center min-vh-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="card shadow-lg" style="width: 100%; max-width: 500px;">
+        <div class="card-body p-5">
+            <h2 class="card-title text-center mb-4">Crear Nueva Cuenta</h2>
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% if mensajes %}
+                    {% for categoria, mensaje in mensajes %}
+                        <div class="alert alert-{{ 'danger' if categoria == 'danger' else 'success' }} alert-dismissible fade show" role="alert">
+                            {{ mensaje }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.registro') }}" novalidate>
+                <div class="mb-3">
+                    <label for="nombre_completo" class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" id="nombre_completo" name="nombre_completo" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="nombre_usuario" class="form-label">Nombre de Usuario</label>
+                    <input type="text" class="form-control" id="nombre_usuario" name="nombre_usuario" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                    <small class="form-text text-muted">Mínimo 6 caracteres</small>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirmar_password" class="form-label">Confirmar Contraseña</label>
+                    <input type="password" class="form-control" id="confirmar_password" name="confirmar_password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">Crear Cuenta</button>
+            </form>
+
+            <hr>
+
+            <p class="text-center mb-0">
+                ¿Ya tienes cuenta? <a href="{{ url_for('auth.login') }}" class="text-decoration-none">Inicia sesión aquí</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

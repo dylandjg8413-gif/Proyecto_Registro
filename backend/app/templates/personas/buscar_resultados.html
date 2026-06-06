@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block titulo %}Resultados de Búsqueda - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="mb-4 mt-4">
+    <h1><i class="bi bi-search"></i> Resultados de Búsqueda</h1>
+    <p class="text-muted">Búsqueda por {{ criterio }}: "{{ consulta }}"</p>
+</div>
+
+{% if personas %}
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre Completo</th>
+                <th>Identificación</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for persona in personas %}
+            <tr>
+                <td>{{ persona.nombre_completo() }}</td>
+                <td>{{ persona.numero_identificacion }}</td>
+                <td>{{ persona.email or '-' }}</td>
+                <td>{{ persona.telefono or '-' }}</td>
+                <td>
+                    <a href="{{ url_for('personas.ver_persona', persona_id=persona.id) }}" class="btn btn-sm btn-info">
+                        <i class="bi bi-eye"></i> Ver
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle"></i> No se encontraron resultados para "{{ consulta }}".
+</div>
+{% endif %}
+
+<a href="{{ url_for('personas.buscar_personas') }}" class="btn btn-secondary mt-3">
+    <i class="bi bi-arrow-left"></i> Nueva Búsqueda
+</a>
+{% endblock %}

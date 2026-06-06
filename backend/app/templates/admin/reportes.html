@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block titulo %}Reportes - SisReg{% endblock %}
+
+{% block contenido %}
+<div class="mb-4 mt-4">
+    <h1><i class="bi bi-file-earmark-text"></i> Reportes del Sistema</h1>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Actividad de Usuarios</h5>
+            </div>
+            <div class="card-body">
+                {% if usuarios_por_actividad %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Personas Registradas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for usuario, cantidad in usuarios_por_actividad %}
+                            <tr>
+                                <td>{{ usuario }}</td>
+                                <td><span class="badge bg-primary">{{ cantidad }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">No hay actividad registrada.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Distribución de Negocios por Tipo</h5>
+            </div>
+            <div class="card-body">
+                {% if negocios_por_tipo %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Tipo de Actividad</th>
+                                <th>Cantidad</th>
+                                <th>Porcentaje</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% set total_tipo = negocios_por_tipo | map(attribute=1) | sum %}
+                            {% for tipo, cantidad in negocios_por_tipo %}
+                            <tr>
+                                <td>{{ tipo }}</td>
+                                <td><span class="badge bg-success">{{ cantidad }}</span></td>
+                                <td>
+                                    {% set porcentaje = (cantidad / total_tipo * 100) | round(2) %}
+                                    {{ porcentaje }}%
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">No hay datos disponibles.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
