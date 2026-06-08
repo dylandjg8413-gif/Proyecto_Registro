@@ -1,8 +1,8 @@
 # Guía de Inicio Rápido - SisReg
 
-## ⚡ Inicio Rápido en 5 Minutos
+## Inicio Rápido en 5 Minutos
 
-### 1️⃣ Instalación Inicial
+### 1️Instalación Inicial
 
 ```bash
 # Clonar o descargar el proyecto
@@ -21,14 +21,14 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2️⃣ Configuración
+### Configuración
 
 ```bash
 # Editar .env con tu configuración (opcional)
 # Las configuraciones por defecto funcionan de inmediato
 ```
 
-### 3️⃣ Inicializar la Base de Datos
+### Inicializar la Base de Datos
 
 ```bash
 # Crear tablas
@@ -38,7 +38,7 @@ python run.py init-db
 python run.py create-admin
 ```
 
-### 4️⃣ Ejecutar la Aplicación
+### Ejecutar la Aplicación
 
 ```bash
 python run.py
@@ -46,14 +46,14 @@ python run.py
 
 La aplicación estará disponible en: **http://localhost:5000**
 
-### 5️⃣ Login
+### Login
 
 - **Usuario**: El nombre de usuario que registraste como administrador
 - **Contraseña**: La contraseña que ingresaste
 
 ---
 
-## 📋 Funcionalidades Principales
+## Funcionalidades Principales
 
 ### Dashboard
 - Vista general del sistema
@@ -85,7 +85,7 @@ La aplicación estará disponible en: **http://localhost:5000**
 
 ---
 
-## 🔧 Solución de Problemas
+## Solución de Problemas
 
 ### Error: "No se puede conectar a la base de datos"
 ```bash
@@ -114,7 +114,7 @@ pip install --upgrade -r requirements.txt
 
 ---
 
-## 📚 Estructura de Carpetas
+## Estructura de Carpetas
 
 ```
 backend/
@@ -136,7 +136,7 @@ backend/
 
 ---
 
-## 🎯 Próximos Pasos
+## Próximos Pasos
 
 1. **Crear tu primer usuario** (ya lo hiciste)
 2. **Explorar el Dashboard** para familiarizarte
@@ -147,7 +147,7 @@ backend/
 
 ---
 
-## 💡 Tips Útiles
+## Tips Útiles
 
 - **Búsqueda**: Utiliza la función de búsqueda avanzada para encontrar personas rápidamente
 - **Filtros**: En la galería puedes filtrar por tipo de fotografía
@@ -156,7 +156,7 @@ backend/
 
 ---
 
-## 📞 Soporte
+## Soporte
 
 Si encuentras problemas:
 
@@ -166,7 +166,7 @@ Si encuentras problemas:
 
 ---
 
-## 🚀 Implementación en Producción
+## Implementación en Producción
 
 **IMPORTANTE**: Antes de llevar a producción:
 
